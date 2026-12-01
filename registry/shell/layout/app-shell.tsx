@@ -302,8 +302,9 @@ export function AppShell({
                         if (open && folded)
                           panelRef.current?.resize(panelWidth(prefsRef.current))
                         else if (!open && !folded) panelRef.current?.collapse()
-                      } else if (open && folded) {
-                        // Dragging past the minimum folds the panel too.
+                      } else if (open && panelRef.current?.isCollapsed()) {
+                        // Dragging past the minimum folds the panel too. Asks the layout, not the
+                        // measured width: an unfold's first animation frame measures 0px.
                         openRef.current = false
                         setOpen(false)
                       }
@@ -319,17 +320,20 @@ export function AppShell({
                 {showPanel && (
                   <ResizableHandle
                     withHandle={panelOpen}
-                    className={
+                    // The hit area matches the library's resize target (10px, 20px on touch), so
+                    // a click anywhere the resize cursor shows lands on the handle.
+                    className={`z-10 after:w-2.5 pointer-coarse:after:w-5 ${
                       panelOpen
                         ? 'max-md:hidden'
                         : 'pointer-events-none opacity-0 max-md:hidden'
-                    }
+                    }`}
                     title={labels.toggleSidebar}
                     onPointerDown={(e) => {
-                      pressAtRef.current = e.clientX
+                      pressAtRef.current = e.button === 0 ? e.clientX : null
                     }}
-                    onClick={(e) => {
-                      // A click folds the panel; a drag only resizes it.
+                    onPointerUp={(e) => {
+                      // A press that barely moved folds the panel; a drag only resizes it. Not on
+                      // `click`: the library swallows the click after any pointer movement.
                       if (
                         pressAtRef.current !== null &&
                         Math.abs(e.clientX - pressAtRef.current) < 3

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-01 — v0.4.4
+
+- **AppShell, unfold race**: an unfold (rail entry, Cmd/Ctrl+B, handle) sometimes folded right
+  back. The panel's `onResize` took a measured width of 0 as "dragged past the minimum", and the
+  unfold animation's first frame measures 0px (`offsetWidth` rounds the sub-pixel width down).
+  The drag check now asks the layout (`panelRef.isCollapsed()`) instead of the measured width.
+- **AppShell, handle click**: the click target matches the library's resize target (10px, 20px on
+  coarse pointers, above the page with `z-10`); before, only the 1px line plus a few pixels
+  folded the panel while the resize cursor showed over 9px. A press that moves under 3px folds on
+  `pointerup`: the library swallows the `click` after any pointer movement.
+- Not breaking.
+
 ## 2026-11-25 — v0.4.3
 
 Requested by bks (bks `docs/appshell-requirements.md`, R1–R8). Taken: R1, R4 and the key half of

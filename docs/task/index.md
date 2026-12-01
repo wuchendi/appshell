@@ -14,3 +14,4 @@
 | [x] | posera-feedback — search detail and media, node counts, client prefs, next-intl recipe, Biome recommended, TanStack resolved pathname (v0.4.2) | docs/plan/202611250900-posera-feedback.md |
 | [x] | bks-requirements — TanStack link current state, rail badge, configurable new key (v0.4.3) | — |
 | [x] | no-prefs — README: a fixed `prefs` object starts every load in that state (no code change) | — |
+| [x] | panel-toggle — unfold race in onResize, handle click target and jitter (v0.4.4) | — |
