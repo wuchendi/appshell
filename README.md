@@ -233,7 +233,7 @@ first, then restore those (`git checkout -- packages/ui` or wherever they live).
 bun install
 bun run check            # lint + typecheck + unit tests with coverage + registry and demo builds
 bun run registry:smoke   # shadcn add every item into a Vite and a Next.js scratch host, typecheck + build (needs network)
-bun run --cwd apps/shell-web dev
+bun run dev
 ```
 
 | Path | |

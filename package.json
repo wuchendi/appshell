@@ -18,6 +18,7 @@
     "apps/*"
   ],
   "scripts": {
+    "dev": "bun run --cwd apps/shell-web dev",
     "lint": "biome check",
     "lint:fix": "biome check --write",
     "typecheck": "tsc --noEmit -p tsconfig.json && bun run --filter '*' typecheck",

@@ -32,7 +32,7 @@ bun install
 bun run check            # lint + typecheck + unit tests (coverage) + registry and demo builds — the gate
 bun run lint:fix           # biome check --write (format + organize imports + safe fixes)
 bun run registry:smoke   # installs every item into a scratch app with non-default aliases (needs network)
-bun run --cwd apps/shell-web dev    # in tmux, never in the foreground
+bun run dev              # demo dev server; in tmux, never in the foreground
 ```
 
 ## Rules for shipped code (`registry/shell/**`)
